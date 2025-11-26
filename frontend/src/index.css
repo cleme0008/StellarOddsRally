@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary - Luxury Gold */
+    --primary: 45 80% 52%;
+    --primary-foreground: 240 10% 4%;
+    --primary-hover: 45 75% 45%;
+    
+    /* Background - Rich Dark */
+    --background: 240 10% 4%;
+    --background-secondary: 240 8% 7%;
+    --background-card: 240 6% 9%;
+    --foreground: 0 0% 98%;
+    
+    /* Card */
+    --card: 240 6% 9%;
+    --card-foreground: 0 0% 98%;
+    
+    /* Accent Colors */
+    --accent-success: 142 76% 36%;
+    --accent-warning: 38 92% 50%;
+    --accent-error: 348 83% 47%;
+    
+    /* Secondary */
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    
+    /* Muted */
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    
+    /* Accent */
+    --accent: 240 4% 16%;
+    --accent-foreground: 0 0% 98%;
+    
+    /* Border */
+    --border: 240 6% 15%;
+    --border-hover: 240 5% 26%;
+    
+    /* Input */
+    --input: 240 6% 15%;
+    
+    /* Ring */
+    --ring: 45 80% 52%;
+    
+    /* Destructive */
+    --destructive: 348 83% 47%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Popover */
+    --popover: 240 6% 9%;
+    --popover-foreground: 0 0% 98%;
+    
+    --radius: 0.75rem;
+    
+    /* Custom Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(45 80% 52%), hsl(45 75% 45%));
+    --gradient-glow: radial-gradient(circle at 50% 0%, hsl(45 80% 52% / 0.15), transparent 50%);
+    --gradient-card: linear-gradient(135deg, hsl(240 6% 9%), hsl(240 8% 7%));
+    
+    /* Shadows */
+    --shadow-primary: 0 10px 40px -10px hsl(45 80% 52% / 0.3);
+    --shadow-card: 0 4px 20px -2px hsl(240 10% 4% / 0.5);
+    --shadow-glow: 0 0 40px hsl(45 80% 52% / 0.2);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    @apply font-bold;
+  }
+  
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-primary-hover to-primary bg-clip-text text-transparent;
+  }
+  
+  .glow-text {
+    text-shadow: 0 0 20px hsl(45 80% 52% / 0.5);
+  }
+  
+  .card-glow {
+    box-shadow: var(--shadow-card), var(--shadow-primary);
+  }
+  
+  .border-glow {
+    box-shadow: 0 0 20px -5px hsl(45 80% 52% / 0.3);
+  }
+}
+
+@layer components {
+  .auction-card {
+    @apply relative overflow-hidden rounded-xl border border-border bg-card transition-all duration-300;
+    @apply hover:border-primary/30 hover:shadow-lg hover:shadow-primary/10 hover:scale-[1.02];
+  }
+  
+  .luxury-button {
+    @apply relative overflow-hidden rounded-lg bg-gradient-to-r from-primary to-primary-hover;
+    @apply text-primary-foreground font-semibold transition-all duration-300;
+    @apply hover:scale-105 active:scale-95 hover:shadow-lg hover:shadow-primary/30;
+  }
+  
+  .glass-panel {
+    @apply backdrop-blur-xl border border-border rounded-xl;
+    background: hsl(var(--background-card) / 0.8);
+  }
+}
